@@ -13,8 +13,8 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.tags.FluidTags;
 import net.minecraft.tags.ItemTags;
+import net.minecraft.util.Prediction;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -28,7 +28,6 @@ import net.minecraft.world.entity.ai.goal.*;
 import net.minecraft.world.entity.ai.navigation.FlyingPathNavigation;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.animal.Animal;
-import net.minecraft.world.entity.animal.FlyingAnimal;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.Silverfish;
 import net.minecraft.world.entity.npc.InventoryCarrier;
@@ -37,14 +36,10 @@ import net.minecraft.world.entity.variant.SpawnContext;
 import net.minecraft.world.entity.variant.VariantUtils;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.DyedItemColor;
-import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
 import net.minecraft.world.item.consume_effects.ConsumeEffect;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
-import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.pathfinder.PathType;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
@@ -55,7 +50,7 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.Objects;
 
-public class Raven extends TamableAnimal implements InventoryCarrier, FlyingAnimal {
+public class Raven extends TamableAnimal implements InventoryCarrier {
     private static final EntityDimensions BABY_DIMENSIONS = RavenMailContent.RAVEN.getDimensions().scale(0.7F).withEyeHeight(0.24F);
     private final SimpleContainer inventory = new SimpleContainer(1);
     private static final ResourceKey<RavenVariant> DEFAULT_VARIANT;
@@ -65,9 +60,9 @@ public class Raven extends TamableAnimal implements InventoryCarrier, FlyingAnim
     public Raven(EntityType<? extends TamableAnimal> entityType, Level level) {
         super(entityType, level);
         this.moveControl = new FlyingMoveControl(this, 10, false);
-        this.setPathfindingMalus(PathType.DANGER_FIRE, -1.0F);
-        this.setPathfindingMalus(PathType.DAMAGE_FIRE, -1.0F);
-        this.setPathfindingMalus(PathType.COCOA, -1.0F);
+        this.setPathfindingMalus(PathType.FIRE, -1.0F);
+        this.setPathfindingMalus(PathType.LAVA, -1.0F);
+        this.setPathfindingMalus(PathType.BLOCKED, -1.0F);
     }
 
     @Override
@@ -275,7 +270,7 @@ public class Raven extends TamableAnimal implements InventoryCarrier, FlyingAnim
                 }
             }
 
-            if (this.isTame() && !player.isSecondaryUseActive() && !itemStack.is(RavenMailContent.RAVEN_FOOD)) {
+            if (this.isTame() && !player.isSecondaryUseActive() && !itemStack.is(RavenMailContent.RAVEN_FOOD) && !isBaby()) {
                 this.giveOrTake(player, itemStack);
                 return InteractionResult.SUCCESS;
             } else {
@@ -294,6 +289,10 @@ public class Raven extends TamableAnimal implements InventoryCarrier, FlyingAnim
         return RavenMailContent.RAVEN_HURT;
     }
 
+    @Override
+    protected @Nullable SoundEvent getDeathSound() {
+        return RavenMailContent.RAVEN_HURT;
+    }
 
     @Override
     public boolean hurtServer(ServerLevel serverLevel, DamageSource damageSource, float f) {
@@ -308,7 +307,7 @@ public class Raven extends TamableAnimal implements InventoryCarrier, FlyingAnim
     @Override
     protected void triggerOnDeathMobEffects(ServerLevel serverLevel, RemovalReason removalReason) {
         super.triggerOnDeathMobEffects(serverLevel, removalReason);
-        drop(inventory.getItem(0).copy(), false,false);
+        drop(inventory.getItem(0).copy(), false, Prediction.PREDICTED);
     }
 
     @Override
@@ -368,10 +367,6 @@ public class Raven extends TamableAnimal implements InventoryCarrier, FlyingAnim
         return inventory;
     }
 
-    @Override
-    public boolean isFlying() {
-        return !this.onGround();
-    }
 
     static {
         DATA_VARIANT_ID = SynchedEntityData.defineId(Raven.class, RavenMailContent.RAVEN_VARIANT_DATA);

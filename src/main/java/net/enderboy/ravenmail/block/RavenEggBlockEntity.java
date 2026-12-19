@@ -5,6 +5,7 @@ import net.enderboy.ravenmail.entity.RavenVariant;
 import net.enderboy.ravenmail.entity.RavenVariants;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
@@ -48,7 +49,7 @@ public class RavenEggBlockEntity extends BlockEntity {
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registryLookup) {
-        return saveWithoutMetadata(registryLookup);
+    public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
+        return saveWithoutMetadata(registries);
     }
 }

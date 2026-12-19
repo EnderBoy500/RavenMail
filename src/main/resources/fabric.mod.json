@@ -31,8 +31,9 @@
 	],
 	"depends": {
 		"fabricloader": "*",
-		"minecraft": "~1.21.11",
+		"minecraft": "~26.4",
 		"java": ">=21",
+		"enderlib":">=1.6.0-26.4-beta",
 		"fabric-api": "*"
 	}
 }

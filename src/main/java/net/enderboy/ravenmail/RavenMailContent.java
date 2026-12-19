@@ -5,13 +5,13 @@ import net.enderboy.ravenmail.block.RavenEggBlockEntity;
 import net.enderboy.ravenmail.entity.Raven;
 import net.enderboy.ravenmail.entity.RavenVariant;
 import net.enderboy.ravenmail.item.RavenEggItem;
-import net.enderboy500.enderlib.registry.template.EBlockRegistry;
-import net.enderboy500.enderlib.registry.template.EEntityRegistry;
-import net.enderboy500.enderlib.registry.template.EItemRegistry;
-import net.enderboy500.enderlib.registry.template.EUnvariedRegistry;
+import net.enderboy500.enderlib.api.registry.EBlockRegistry;
+import net.enderboy500.enderlib.api.registry.EEntityRegistry;
+import net.enderboy500.enderlib.api.registry.EItemRegistry;
+import net.enderboy500.enderlib.api.registry.EUnvariedRegistry;
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.event.registry.DynamicRegistries;
-import net.fabricmc.fabric.api.object.builder.v1.entity.FabricTrackedDataRegistry;
+import net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityDataRegistry;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponentType;
@@ -38,10 +38,10 @@ import net.minecraft.world.phys.Vec3;
 
 
 public interface RavenMailContent {
-    EBlockRegistry blockRegistry = new EBlockRegistry(RavenMail.MOD_ID);
+    EBlockRegistry blockRegistry = new EBlockRegistry(RavenMail.MOD_ID, false);
     EEntityRegistry entityRegistry = new EEntityRegistry(RavenMail.MOD_ID);
     EUnvariedRegistry unvariedRegistry = new EUnvariedRegistry(RavenMail.MOD_ID);
-    EItemRegistry itemRegistry = new EItemRegistry(RavenMail.MOD_ID);
+    EItemRegistry itemRegistry = new EItemRegistry(RavenMail.MOD_ID, false);
 
     EntityType<Raven> RAVEN = registerEntity("raven", EntityType.Builder.of(Raven::new, MobCategory.CREATURE)
             .sized(0.5F, 0.5F)
@@ -49,9 +49,9 @@ public interface RavenMailContent {
             .passengerAttachments(new Vec3(0.0, 0.7, -0.1))
             .clientTrackingRange(10));
 
-    Item RAVEN_SPAWN_EGG = Items.registerSpawnEgg(RAVEN);
+    Item RAVEN_SPAWN_EGG = Items.registerSpawnEgg(ResourceKey.create(Registries.ITEM, RavenMail.id("raven_spawn_egg")),RAVEN);
 
-    Block RAVEN_EGG = blockRegistry.registerBlock("raven_egg", RavenEggBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.SNIFFER_EGG), false);
+    Block RAVEN_EGG = blockRegistry.registerBlock("raven_egg", RavenEggBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.SNIFFER_EGG));
     BlockEntityType<RavenEggBlockEntity> RAVEN_EGG_BE = (BlockEntityType<RavenEggBlockEntity>) entityRegistry.registerBlockEntity("raven_egg", RavenEggBlockEntity::new, RAVEN_EGG);
 
     ResourceKey<Registry<RavenVariant>> RAVEN_VARIANT = createRegistryKey("raven_variant");
@@ -85,7 +85,7 @@ public interface RavenMailContent {
 
     static <T> EntityDataSerializer<T> of(String name, StreamCodec<? super RegistryFriendlyByteBuf, T> codec) {
         var handler = EntityDataSerializer.forValueType(codec);
-        FabricTrackedDataRegistry.register(RavenMail.id(name), handler);
+        FabricEntityDataRegistry.register(RavenMail.id(name), handler);
         return handler;
     }
     static <T> ResourceKey<Registry<T>> createRegistryKey(String string) {

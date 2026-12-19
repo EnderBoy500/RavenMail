@@ -1,10 +1,10 @@
 package net.enderboy.ravenmail.data.provider;
 
 import net.enderboy.ravenmail.RavenMailContent;
-import net.enderboy.ravenmail.data.ChanceSpawnCondition;
 import net.enderboy.ravenmail.entity.RavenVariant;
 import net.enderboy.ravenmail.entity.RavenVariants;
-import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
+import net.enderboy500.enderlib.impl.misc.ChanceSpawnCondition;
+import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricDynamicRegistryProvider;
 import net.minecraft.core.ClientAsset;
 import net.minecraft.core.HolderLookup;
@@ -15,7 +15,7 @@ import net.minecraft.world.entity.variant.SpawnPrioritySelectors;
 import java.util.concurrent.CompletableFuture;
 
 public class RavenVariantProvider extends FabricDynamicRegistryProvider {
-    public RavenVariantProvider(FabricDataOutput output, CompletableFuture<HolderLookup.Provider> registriesFuture) {
+    public RavenVariantProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registriesFuture) {
         super(output, registriesFuture);
     }
 
@@ -36,9 +36,6 @@ public class RavenVariantProvider extends FabricDynamicRegistryProvider {
         of(registerable, RavenVariants.ALBINO, 0xE3E0E3,2/50f);
         of(registerable, RavenVariants.BROWN, 0x7F625D,6/50f);
         of(registerable, RavenVariants.BLUE, 0x62649E,2/50f);
-        of(registerable, RavenVariants.PURPLE, 0x8C7899,0f);
-        of(registerable, RavenVariants.RED, 0xA85050,0f);
-        of(registerable, RavenVariants.GOLD, 16366681,0f);
     }
 
     private static void of(BootstrapContext<RavenVariant> registry, ResourceKey<RavenVariant> key,int color,float f) {

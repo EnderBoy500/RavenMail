@@ -1,11 +1,11 @@
 package net.enderboy.ravenmail;
 
 import com.mojang.serialization.MapCodec;
-import net.enderboy.ravenmail.data.ChanceSpawnCondition;
 import net.enderboy.ravenmail.entity.Raven;
+import net.enderboy500.enderlib.impl.misc.ChanceSpawnCondition;
 import net.fabricmc.api.ModInitializer;
 
-import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
+import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.fabricmc.fabric.api.resource.v1.pack.PackActivationType;
 import net.fabricmc.fabric.impl.resource.ResourceLoaderImpl;
@@ -32,13 +32,12 @@ public class RavenMail implements ModInitializer {
 		LOGGER.info("Initializing Raven Mail");
 
 		RavenMailContent.load();
-		ofSpawnCondition("chance", ChanceSpawnCondition.CODEC);
 
-		ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.SPAWN_EGGS).register(entries -> {
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.SPAWN_EGGS).register(entries -> {
 			entries.accept(RavenMailContent.RAVEN_SPAWN_EGG);
 		});
-		ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.INGREDIENTS).register(entries -> {
-			entries.addAfter(Items.BLUE_EGG, RavenMailContent.RAVEN_EGG);
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS).register(entries -> {
+			entries.insertAfter(Items.BLUE_EGG, RavenMailContent.RAVEN_EGG);
 		});
 
 		FabricDefaultAttributeRegistry.register(RavenMailContent.RAVEN, Raven.createAttributes());

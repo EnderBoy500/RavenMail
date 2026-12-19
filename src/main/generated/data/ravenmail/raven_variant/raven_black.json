@@ -5,7 +5,7 @@
   "spawn_conditions": [
     {
       "condition": {
-        "type": "ravenmail:chance",
+        "type": "enderlib:chance",
         "chance": 0.4
       },
       "priority": 1

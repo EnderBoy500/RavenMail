@@ -1,10 +1,7 @@
-// 1.21.11	-999999999-01-01T00:00:00	Raven Mail/
-be1219271dc8524d89ed7a45375e7891858dc6ac data/ravenmail/raven_variant/raven_albino.json
-a34fb19a5d9cc33dd5338de5d504a8730594c292 data/ravenmail/raven_variant/raven_black.json
-16deabc1366fb65f7e43f9d3d394e413778849f2 data/ravenmail/raven_variant/raven_blue.json
-38b57ac2aa7b09b05078ac291a08e8d86e99ed72 data/ravenmail/raven_variant/raven_brown.json
-5c56b0a4c584df84fa041d30cb3005f0b74243e8 data/ravenmail/raven_variant/raven_gold.json
-02c1802d839b818c17bbbe4e97f99acf7b2b519c data/ravenmail/raven_variant/raven_gray.json
-0e48999ecb6f537fc833335ad3eac4e6debeeae4 data/ravenmail/raven_variant/raven_purple.json
-28315b4af814ee7fdc2d64c95c3a9dd71b9c296a data/ravenmail/raven_variant/raven_red.json
-abce394160eb6d937d58831a71aa830aed13d85c data/ravenmail/raven_variant/raven_white.json
+// 26.4	-999999999-01-01T00:00:00	Raven Mail/
+aa952f917e003ded6af90ba57ab3f784c118365f data/ravenmail/raven_variant/raven_albino.json
+e52a593060d2087880db1729973fd3a4039589cd data/ravenmail/raven_variant/raven_black.json
+761820b88fa916c550979c5621d350031e1c9ed4 data/ravenmail/raven_variant/raven_blue.json
+f542ba2dfcfad1833f024ffdc0df35d1855f5671 data/ravenmail/raven_variant/raven_brown.json
+d339add1a0078338a34da7014432f182e6633eb0 data/ravenmail/raven_variant/raven_gray.json
+bb8462907ed0a564c959a85722834bb71a981bbc data/ravenmail/raven_variant/raven_white.json

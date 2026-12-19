@@ -3,13 +3,14 @@ package net.enderboy.ravenmail.block;
 import com.mojang.serialization.MapCodec;
 import net.enderboy.ravenmail.RavenMailContent;
 import net.enderboy.ravenmail.entity.Raven;
-import net.enderboy500.enderlib.util.EItemUtils;
+import net.enderboy500.enderlib.api.util.EItemUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.BlockUtil;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.*;
@@ -31,15 +32,9 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
 public class RavenEggBlock extends BaseEntityBlock {
-    public static final MapCodec<RavenEggBlock> CODEC = simpleCodec(RavenEggBlock::new);
 
     public RavenEggBlock(Properties properties) {
         super(properties);
-    }
-
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
     }
 
     @Override
@@ -62,10 +57,10 @@ public class RavenEggBlock extends BaseEntityBlock {
                 serverLevel.getBlockState(blockPos.below()).is(RavenMailContent.SUITABLE_FOR_RAVEN_EGGS) && randomSource.nextBoolean()) {
             Raven raven = (Raven) RavenMailContent.RAVEN.create(serverLevel, EntitySpawnReason.BREEDING);
             if (raven != null) {
-                Vec3 vec3 = blockPos.getCenter();
                 if (ravenEggBlockEntity.getRavenVariant() != null) raven.getEntityData().set(Raven.DATA_VARIANT_ID, ravenEggBlockEntity.getRavenVariant());
                 raven.setBaby(true);
-                raven.snapTo(vec3.x(), vec3.y(), vec3.z(), Mth.wrapDegrees(serverLevel.random.nextFloat() * 360.0F), 0.0F);
+
+                raven.snapTo(blockPos.getX() + 0.5, blockPos.getY(), blockPos.getZ() + 0.5, Mth.wrapDegrees(serverLevel.getRandom().nextFloat() * 360.0F), 0.0F);
                 serverLevel.addFreshEntity(raven);
             }
             serverLevel.playSound((Entity) null, blockPos, SoundEvents.SNIFFER_EGG_HATCH, SoundSource.BLOCKS, 0.7F, 0.9F + randomSource.nextFloat() * 0.2F);
@@ -76,7 +71,7 @@ public class RavenEggBlock extends BaseEntityBlock {
 
     @Override
     public BlockState playerWillDestroy(Level level, BlockPos blockPos, BlockState blockState, Player player) {
-        if (!EItemUtils.hasEnchantment(player.getMainHandItem(), "silk_touch")) return super.playerWillDestroy(level, blockPos, blockState, player);
+        if (!EItemUtil.hasEnchantment(player.getMainHandItem(), "silk_touch")) return super.playerWillDestroy(level, blockPos, blockState, player);
         if (level.getBlockEntity(blockPos) != null &&level.getBlockEntity(blockPos) instanceof RavenEggBlockEntity ravenEggBlockEntity) {
             ItemStack stack = new ItemStack(RavenMailContent.RAVEN_EGG_ITEM);
             ItemEntity itemEntity = new ItemEntity(level, blockPos.getX(), blockPos.getY(), blockPos.getZ(), stack);

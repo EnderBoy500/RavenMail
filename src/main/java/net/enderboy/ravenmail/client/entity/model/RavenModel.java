@@ -27,6 +27,7 @@ public class RavenModel extends EntityModel<RavenRenderState> {
 
 	private final KeyframeAnimation walkingAnimation;
 	private final KeyframeAnimation flyingAnimation;
+	private final KeyframeAnimation babyFlyingAnimation;
 
 	public RavenModel(ModelPart root) {
         super(root);
@@ -40,6 +41,7 @@ public class RavenModel extends EntityModel<RavenRenderState> {
 
 		walkingAnimation = RavenAnimations.walking.bake(root);
 		flyingAnimation = RavenAnimations.fly.bake(root);
+		babyFlyingAnimation = RavenAnimations.baby_fly.bake(root);
 	}
 
 	public static LayerDefinition createBodyLayer() {
@@ -77,7 +79,10 @@ public class RavenModel extends EntityModel<RavenRenderState> {
 		super.setupAnim(object);
 		if (object.isSitting) this.body.setPos(0, -0.5f,0);
 		else this.body.resetPose();
-		if (object.flying) this.flyingAnimation.applyWalk(object.walkAnimationPos, object.walkAnimationSpeed, 2, 2.5f);
+		if (object.flying) {
+			if (object.isBaby) this.babyFlyingAnimation.applyWalk(object.walkAnimationPos, object.walkAnimationSpeed, 2, 2.5f);
+				else this.flyingAnimation.applyWalk(object.walkAnimationPos, object.walkAnimationSpeed, 2, 2.5f);
+		}
 		else this.walkingAnimation.applyWalk(object.walkAnimationPos, object.walkAnimationSpeed, 2, 2.5f);
 	}
 }

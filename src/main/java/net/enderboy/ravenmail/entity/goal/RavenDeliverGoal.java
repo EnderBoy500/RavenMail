@@ -70,16 +70,16 @@ public class RavenDeliverGoal extends Goal {
         double a = d + (raven.getRandom().nextDouble() - (double)0.5F) * (double)8.0F - vec3.x * (double)16.0F;
         double b = e + (double)(raven.getRandom().nextInt(16) - 8) - vec3.y * (double)16.0F;
         double c = f + (raven.getRandom().nextDouble() - (double)0.5F) * (double)8.0F - vec3.z * (double)16.0F;
-        while(mutableBlockPos.getY() > raven.level().getMinY() && !raven.level().getBlockState(mutableBlockPos).blocksMotion()) {
+        while(mutableBlockPos.getY() > raven.level().getMinY() && !raven.level().getBlockState(mutableBlockPos).canOcclude()) {
             mutableBlockPos.move(Direction.DOWN);
         }
 
         BlockState blockState = raven.level().getBlockState(mutableBlockPos);
 
-        boolean stateBlocksMotion = blockState.blocksMotion();
+        boolean stateBlocksMotion = blockState.canOcclude();
         boolean fluidIsWater = blockState.getFluidState().is(FluidTags.WATER);
         if (stateBlocksMotion && !fluidIsWater) {
-            boolean bl3 = raven.randomTeleport(a, b, c, true);
+            boolean bl3 = raven.randomTeleport(a, b, c, true, BlockTags.DANGEROUS_FOR_TELEPORTATION);
             return bl3;
         } else {
             return false;
